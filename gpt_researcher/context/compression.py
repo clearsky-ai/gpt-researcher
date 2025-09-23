@@ -45,7 +45,7 @@ class VectorstoreCompressor:
             score_direction = "higher" # Cosine distance
             threshold = float(os.environ.get("VECTOR_STORE_SIMILARITY_THRESHOLD", 0.7)) 
         else:
-            raise ValueError(f"Unsupported vector store type: {type(store_obj).__name__}. Only FAISS is supported.")
+            raise ValueError(f"Unsupported vector store type: {type(store_obj).__name__}. Only FAISS/InMemoryVectorStore is supported.")
 
         # Fetch scored results
         results = await self.vector_store.asimilarity_search_with_score(query=query, k=max_results, filter=self.filter)
