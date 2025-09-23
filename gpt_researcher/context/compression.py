@@ -43,7 +43,7 @@ class VectorstoreCompressor:
             threshold = float(os.environ.get("VECTOR_STORE_SIMILARITY_THRESHOLD", 1.0))
         elif isinstance(store_obj, InMemoryVectorStore):
             score_direction = "higher" # Cosine distance
-            threshold = float(os.environ.get("VECTOR_STORE_SIMILARITY_THRESHOLD", 1.0)) 
+            threshold = float(os.environ.get("VECTOR_STORE_SIMILARITY_THRESHOLD", 0.7)) 
         else:
             raise ValueError(f"Unsupported vector store type: {type(store_obj).__name__}. Only FAISS is supported.")
 
